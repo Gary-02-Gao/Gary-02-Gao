@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 246" width="720" height="246" role="img" aria-label="Mean cost per case on 600 held-out MaintDx-ISO cases at inspection fee 20">
+  <rect x="0.5" y="0.5" width="719" height="245" rx="8" fill="#FFFFFF" stroke="#D5DFE3"/>
+  <g font-family="Georgia, 'Linux Libertine', 'Times New Roman', serif" fill="#1B2C36">
+    <text x="24" y="30" font-size="14" font-weight="bold">Mean diagnostic + terminal cost on 600 locked MaintDx-ISO test cases (inspection fee = 20)</text>
+
+    <!-- Legend -->
+    <rect x="220" y="45" width="12" height="10" fill="#1B2C36"/>
+    <text x="237" y="54" font-size="11.5">DP floor (36.32)</text>
+    <rect x="342" y="45" width="12" height="10" fill="#185D6A"/>
+    <text x="359" y="54" font-size="11.5">Evidence &amp; stopping gap</text>
+    <rect x="512" y="45" width="12" height="10" fill="#A3482D"/>
+    <text x="529" y="54" font-size="11.5">Terminal repair regret</text>
+
+    <line x1="24" y1="64" x2="696" y2="64" stroke="#B9C8CE" stroke-width="1"/>
+
+    <!-- Scale: 1 cost unit = 4.1 px, starting at x=220 -->
+    <!-- Row 1: Exact DP planner = 36.32 (148.9 px) -->
+    <text x="24" y="89" font-size="12.5">Exact DP planner (oracle)</text>
+    <rect x="220" y="75" width="148.9" height="19" fill="#1B2C36"/>
+    <text x="377" y="89" font-size="12" font-weight="bold">36.32</text>
+
+    <!-- Row 2: Always inspect = 39.85 (148.9 + 14.5 = 163.4 px) -->
+    <text x="24" y="121" font-size="12.5">Always inspect (fixed rule)</text>
+    <rect x="220" y="107" width="148.9" height="19" fill="#1B2C36"/>
+    <rect x="368.9" y="107" width="14.5" height="19" fill="#185D6A"/>
+    <text x="392" y="121" font-size="12" font-weight="bold">39.85</text>
+
+    <!-- Row 3: Qwen3-8B + Bayesian tool = 48.06 (36.32 + 10.54 + 1.20 -> 148.9 + 43.2 + 4.9 = 197.0 px) -->
+    <text x="24" y="153" font-size="12.5">Qwen3-8B + Bayesian tool</text>
+    <rect x="220" y="139" width="148.9" height="19" fill="#1B2C36"/>
+    <rect x="368.9" y="139" width="43.2" height="19" fill="#185D6A"/>
+    <rect x="412.1" y="139" width="4.9" height="19" fill="#A3482D"/>
+    <text x="425" y="153" font-size="12" font-weight="bold">48.06</text>
+    <text x="466" y="153" font-size="11" fill="#425967">(+10.54 evidence/stop, +1.20 terminal)</text>
+
+    <!-- Row 4: Base Qwen3-8B (no tool) = 71.50 (293.15 px) -->
+    <text x="24" y="185" font-size="12.5">Base Qwen3-8B (no tool)</text>
+    <rect x="220" y="171" width="293.2" height="19" fill="#8FA6B2"/>
+    <text x="521" y="185" font-size="12">71.50</text>
+
+    <!-- Row 5: Qwen3-8B copying DP (SFT) = 97.60 (400.16 px) -->
+    <text x="24" y="217" font-size="12.5">Qwen3-8B imitating DP (SFT)</text>
+    <rect x="220" y="203" width="400.2" height="19" fill="#C98A78"/>
+    <text x="628" y="217" font-size="12">97.60</text>
+  </g>
+</svg>
